@@ -92,6 +92,52 @@
         .delete-item-btn:hover { background-color: #fbe6e6; }
         .no-history { color: #7f8c8d; font-style: italic; text-align: center; padding: 10px 0; }
 
+        /* RIGHT PANEL SYSTEM */
+        .right-panel-container { position: absolute; top: 20px; right: 20px; display: flex; flex-direction: column; gap: 15px; width: 350px; z-index: 50; }
+        .top-right-controls { background: var(--surface-color); padding: 12px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); border: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        
+        .moves-list { max-height: 180px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding-right: 5px; background: var(--surface-muted); border-radius: 6px; border: 1px solid var(--border-light); }
+        .move-row { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 4px; font-family: monospace; font-size: 13px; font-weight: bold; color: var(--text-color); align-items: center; }
+        .move-row:nth-child(even) { background: rgba(0,0,0,0.02); }
+        body.dark-mode .move-row:nth-child(even) { background: rgba(255,255,255,0.02); }
+        .move-num { color: var(--subtle-text); width: 22px; text-align: right; margin-right: 10px; font-size: 11px; }
+        .move-black, .move-white { width: 42%; }
+        
+        .nav-btn { background: var(--input-bg); color: var(--text-color); font-weight: bold; font-size: 16px; border: 1px solid var(--control-border); border-radius: 4px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; width: 40px; height: 34px; }
+        .nav-btn:hover { background: var(--user-val); color: white; border-color: var(--user-val); }
+        .resign-btn { background: var(--input-bg); color: var(--text-color); font-weight: bold; border: 1px solid var(--control-border); border-radius: 4px; padding: 8px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; height: 34px; box-sizing: border-box; }
+        .resign-btn:hover { background: #c92a2a; color: white; border-color: #c92a2a; }
+
+        .timer-section { display: flex; flex-direction: column; align-items: center; gap: 4px; border-right: 1px solid var(--border-light); padding-right: 10px; flex-shrink: 0; }
+        .timer-display { font-size: 17px; font-weight: bold; font-family: monospace; color: var(--text-color); display: flex; align-items: center; gap: 4px; }
+        
+        .lang-section { display: flex; flex-direction: column; gap: 2px; }
+        .lang-label { font-size: 10px; font-weight: bold; color: var(--subtle-text); text-transform: uppercase; letter-spacing: 0.5px; }
+        .lang-select { padding: 3px 4px; font-size: 13px; font-weight: bold; border: 1px solid transparent; border-radius: 4px; cursor: pointer; outline: none; background: var(--input-bg); color: var(--text-color); }
+
+        .pause-btn { background-color: var(--input-bg); border: 1px solid var(--control-border); padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; color: var(--text-color); transition: all 0.2s ease; }
+        .pause-btn:hover { filter: brightness(0.95); }
+        .theme-btn { background: var(--input-bg); border: 1px solid var(--control-border); width: 34px; height: 34px; border-radius: 6px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; color: var(--text-color); flex-shrink: 0; }
+
+        /* Unified Dynamic Indicator Row on top of scorecard */
+        .live-turn-header-container { display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.04); border: 1px solid var(--control-border); border-radius: 6px; padding: 12px; margin-bottom: 16px; gap: 12px; transition: all 0.3s ease; }
+        body.dark-mode .live-turn-header-container { background: rgba(255,255,255,0.04); }
+        .live-turn-text { font-weight: bold; font-size: 16px; color: var(--text-color); }
+        .live-turn-badge-pill { font-weight: 800; font-size: 14px; padding: 6px 12px; border-radius: 4px; border: 1px solid var(--control-border); text-shadow: 0 1px 2px rgba(0,0,0,0.1); box-shadow: 0 2px 4px rgba(0,0,0,0.05); text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.3s ease; }
+
+        /* Cleaned Score Layout without center duplicate badge */
+        .embedded-score-console { display: flex; align-items: center; justify-content: space-between; background: var(--surface-muted); border: 1px solid var(--border-light); border-radius: 6px; padding: 12px 16px; margin-bottom: 16px; font-size: 13px; box-sizing: border-box; }
+        .embedded-lane { display: flex; flex-direction: column; gap: 4px; width: 48%; }
+        .embedded-lane.left { align-items: flex-start; }
+        .embedded-lane.right { align-items: flex-end; }
+        .embedded-title { font-size: 11px; font-weight: bold; color: var(--subtle-text); text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; }
+        .embedded-counter-box { display: flex; align-items: center; gap: 10px; }
+        .embedded-digit { font-size: 20px; font-weight: 800; font-family: monospace; }
+        .embedded-pool { display: flex; gap: 4px; }
+        .embedded-slot { width: 13px; height: 13px; border-radius: 50%; border: 1px dashed var(--control-border); background: transparent; }
+        .embedded-slot.captured-black { border: 1px solid #111; background: radial-gradient(circle at 3px 3px, #666, #050505); box-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+        .embedded-slot.captured-white { border: 1px solid #ccc; background: radial-gradient(circle at 3px 3px, #fff, #999); box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+
         .tabs-nav { display: flex; gap: 4px; border-bottom: 1px solid var(--border-light); padding-bottom: 8px; margin-bottom: 10px; overflow-x: auto; }
         .tab-btn { background: transparent; border: none; padding: 6px 12px; font-size: 11px; font-weight: bold; color: var(--subtle-text); border-radius: 4px; cursor: pointer; transition: all 0.2s ease; white-space: nowrap; }
         .tab-btn:hover { background: var(--tab-hover-bg); color: var(--text-color); }
@@ -101,18 +147,6 @@
         .tab-pane.active { display: block; }
         .tab-pane h4 { margin: 0 0 6px 0; color: var(--user-val); font-size: 13.5px; }
         .tab-pane p { margin: 0 0 10px 0; }
-
-        .top-right { position: absolute; top: 20px; right: 20px; display: flex; align-items: center; background: var(--surface-color); padding: 10px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); border: 1px solid var(--border-light); gap: 15px; z-index: 50; }
-        .timer-section { display: flex; flex-direction: column; align-items: center; gap: 4px; border-right: 1px solid var(--border-light); padding-right: 15px; }
-        .timer-display { font-size: 18px; font-weight: bold; font-family: monospace; color: var(--text-color); display: flex; align-items: center; gap: 5px; }
-        
-        .lang-section { display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--border-light); padding-right: 15px; }
-        .lang-label { font-size: 11px; font-weight: bold; color: var(--subtle-text); text-transform: uppercase; letter-spacing: 0.5px; }
-        .lang-select { padding: 4px 6px; font-size: 14px; font-weight: bold; border: 1px solid transparent; border-radius: 4px; cursor: pointer; outline: none; background: var(--input-bg); color: var(--text-color); }
-
-        .pause-btn { background-color: var(--input-bg); border: 1px solid var(--control-border); padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; color: var(--text-color); transition: all 0.2s ease; }
-        .pause-btn:hover { filter: brightness(0.95); }
-        .theme-btn { background: var(--input-bg); border: 1px solid var(--control-border); width: 34px; height: 34px; border-radius: 6px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; color: var(--text-color); }
 
         .header-container { text-align: center; margin-bottom: 20px; margin-top: 40px; }
         h1 { margin: 0; font-size: 2.5rem; letter-spacing: 1px; color: var(--text-color); }
@@ -138,11 +172,10 @@
         }
         canvas.paused { filter: blur(8px); opacity: 0.7; pointer-events: none; }
 
-        /* Unified Match Status Console & Replay Panel */
         .unified-status-console {
             display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 15px;
             padding: 12px 18px; background: var(--surface-color); border: 1px solid var(--border-light);
-            border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); box-sizing: border-box;
+            border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.066); box-sizing: border-box;
         }
         .status-score-lane { display: flex; flex-direction: column; gap: 4px; width: 32%; }
         .status-score-lane.left-lane { align-items: flex-start; }
@@ -180,7 +213,6 @@
         .imperial-footer { position: absolute; bottom: 0; left: 0; width: 100%; background: var(--surface-color); border-top: 1px solid var(--footer-border); padding: 15px 20px; box-sizing: border-box; text-align: center; font-size: 12px; color: var(--footer-text); z-index: 40; }
         .imperial-footer b { color: var(--user-val); }
 
-        /* Shared Modal Styles */
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.65); z-index: 2000; align-items: center; justify-content: center; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
         .modal-content { background: var(--surface-color); padding: 35px 30px; border-radius: 12px; text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.8); max-width: 500px; width: 90%; z-index: 2002; animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); color: var(--text-color); }
         @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
@@ -190,11 +222,9 @@
         .modal-btn:hover { filter: brightness(0.9); }
         .modal-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        /* NO DROPDOWNS SETUP INTERFACE */
         .setup-row { margin: 24px 0; text-align: center; }
         .setup-row label { display: block; font-weight: bold; margin-bottom: 12px; color: var(--text-color); font-size: 15px; text-transform: uppercase; letter-spacing: 0.5px; }
         
-        /* Grid Options Layout */
         .setup-grid-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
         .setup-grid-options.four-cols { grid-template-columns: repeat(4, 1fr); }
         
@@ -206,13 +236,12 @@
         .opt-card-btn:hover { border-color: var(--border-dark); background: var(--surface-muted); }
         .opt-card-btn.selected { background: var(--tab-active-bg); border-color: var(--user-val); color: var(--tab-active-text); box-shadow: 0 4px 12px rgba(0,86,179,0.15); }
         
-        /* Graphical Color Elements Pack */
         .setup-color-pool { display: flex; justify-content: center; gap: 30px; align-items: center; margin: 15px 0; }
         
         .color-ball-pick {
             width: 54px; height: 54px; border-radius: 50%; cursor: pointer; transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             border: 3px solid transparent; box-shadow: 0 4px 10px rgba(0,0,0,0.15); position: relative;
-            box-sizing: border-box; /* REPARARE: Previne decalarea la selectie, randand border-ul inauntru */
+            box-sizing: border-box; 
         }
         .color-ball-pick.black-ball { background: radial-gradient(circle at 18px 18px, #777, #050505); }
         .color-ball-pick.white-ball { background: radial-gradient(circle at 18px 18px, #fff, #999); }
@@ -232,9 +261,9 @@
 
         #confettiCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1001; display: none; }
 
-        @media (max-width: 1000px) {
+        @media (max-width: 1160px) {
             .left-panel-container { position: static; width: 100%; max-width: 450px; margin-bottom: 20px; }
-            .top-right { position: static; width: 100%; max-width: 450px; margin-bottom: 15px; justify-content: space-between; }
+            .right-panel-container { position: static; width: 100%; max-width: 450px; margin-top: 15px; }
             .header-container { margin-top: 0; }
             body { padding-bottom: 120px; }
             .turn-center-badge { font-size: 0.9rem; padding: 6px 8px; }
@@ -245,14 +274,12 @@
 
     <canvas id="confettiCanvas"></canvas>
 
-    <!-- Refactored Game Setup Modal - Dropdowns removed -->
     <div id="setupModal" class="modal-overlay">
         <div class="modal-content">
             <h2 class="modal-title" id="setupTitle">Game Setup</h2>
             
             <div class="setup-row">
                 <label id="lblSetupOpponent">Select Opponent:</label>
-                <!-- REPARARE: AI Easy configurat drept selectie standard si implicita -->
                 <div class="setup-grid-options four-cols">
                     <button class="opt-card-btn" id="cardOpp_local" onclick="selectOpponentCard('local')">Multiplayer</button>
                     <button class="opt-card-btn selected" id="cardOpp_ai_easy" onclick="selectOpponentCard('ai_easy')">AI Easy</button>
@@ -275,7 +302,6 @@
         </div>
     </div>
 
-    <!-- Victory/Defeat Modal -->
     <div id="congratsModal" class="modal-overlay">
         <div class="modal-content">
             <h2 class="modal-title" id="modalTitle">Victory!</h2>
@@ -284,7 +310,6 @@
         </div>
     </div>
 
-    <!-- Match Replay Modal -->
     <div id="replayModal" class="modal-overlay">
         <div class="modal-content" style="max-width: 500px; padding: 20px; box-sizing: border-box; width: 95%;">
             <h2 class="modal-title" id="replayTitle">Match Replay</h2>
@@ -334,7 +359,7 @@
     </div>
 
     <div class="left-panel-container">
-        <div class="history-box">
+        <div class="history-box" id="prevMatchesBox">
             <h3 id="histHeader">Previous Matches</h3>
             <div class="history-list" id="historyList"></div>
         </div>
@@ -356,19 +381,71 @@
         </div>
     </div>
 
-    <div class="top-right">
-        <div class="timer-section">
-            <div class="timer-display">⏱️ <span id="timerText">00:00</span></div>
-            <button class="pause-btn" id="pauseBtn" onclick="togglePause()">Pause</button>
+    <div class="right-panel-container">
+        <div class="top-right-controls">
+            <div class="timer-section">
+                <div class="timer-display">⏱️ <span id="timerText">00:00</span></div>
+                <button class="pause-btn" id="pauseBtn" onclick="togglePause()">Pause</button>
+            </div>
+            <div class="lang-section">
+                <div class="lang-label" id="lblLang">Language</div>
+                <select class="lang-select" id="language" onchange="changeLanguage()">
+                    <option value="en">English</option>
+                    <option value="ro" selected>Română</option>
+                </select>
+            </div>
+            <button class="theme-btn" id="themeToggleBtn" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
         </div>
-        <div class="lang-section">
-            <div class="lang-label" id="lblLang">Language</div>
-            <select class="lang-select" id="language" onchange="changeLanguage()">
-                <option value="en">English</option>
-                <option value="ro" selected>Română</option>
-            </select>
+
+        <div class="history-box" id="liveMatchBox" style="display: none; box-shadow: 0 4px 10px rgba(0,0,0,0.08);">
+            <h3 style="justify-content: center; font-size: 16px; border-bottom: none; margin-bottom: 0;">Game Review</h3>
+            
+            <div class="live-turn-header-container">
+                <span class="live-turn-text" id="liveTurnIndicator">Your turn</span>
+                <div class="live-turn-badge-pill" id="embedStatusBadge">White</div>
+            </div>
+            
+            <div class="embedded-score-console">
+                <div class="embedded-lane left">
+                    <span class="embedded-title" id="lblEmbedBlack">Negre El.</span>
+                    <div class="embedded-counter-box">
+                        <span class="embedded-digit" id="embedBlackCount">0</span>
+                        <div class="embedded-pool" id="embedPoolBlack">
+                            <div class="embedded-slot"></div>
+                            <div class="embedded-slot"></div>
+                            <div class="embedded-slot"></div>
+                            <div class="embedded-slot"></div>
+                            <div class="embedded-slot"></div>
+                            <div class="embedded-slot"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="embedded-lane right">
+                    <span class="embedded-title" id="lblEmbedWhite">Albe El.</span>
+                    <div class="embedded-counter-box">
+                        <div class="embedded-pool" id="embedPoolWhite">
+                            <div class="embedded-slot"></div>
+                            <div class="embedded-slot"></div>
+                            <div class="embedded-slot"></div>
+                            <div class="embedded-slot"></div>
+                            <div class="embedded-slot"></div>
+                            <div class="embedded-slot"></div>
+                        </div>
+                        <span class="embedded-digit" id="embedWhiteCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="moves-list" id="liveMovesList"></div>
+            
+            <div style="display: flex; gap: 4px; margin-top: 10px;">
+                <button class="resign-btn" style="flex: 2;" onclick="resignGame()">
+                    🏳️ <span id="lblResignBtn">Resign Game</span>
+                </button>
+                <button class="nav-btn" style="flex: 0.5;" onclick="viewPreviousMove()"> &lt; </button>
+                <button class="nav-btn" style="flex: 0.5;" onclick="viewNextMove()"> &gt; </button>
+            </div>
         </div>
-        <button class="theme-btn" id="themeToggleBtn" aria-label="Switch to dark mode" title="Switch to dark mode">🌙</button>
     </div>
 
     <div class="header-container">
@@ -387,7 +464,7 @@
             <button id="centerResumeBtn" onclick="togglePause()">Resume</button>
         </div>
 
-        <div class="unified-status-console">
+        <div class="unified-status-console" style="display: none;">
             <div class="status-score-lane left-lane">
                 <div class="score-lane-title" id="lblBlackRemoved">Black Captured</div>
                 <div class="score-counter-container">
@@ -427,7 +504,6 @@
     <footer class="imperial-footer" id="imperialFooter"></footer>
 
     <script>
-        // --- Translation Engine (i18n) ---
         const i18n = {
             en: {
                 title: "Abalone by Tudor San",
@@ -454,6 +530,7 @@
                 outcomeWin: "Victory",
                 outcomeLoss: "Defeat",
                 outcomeWon: "Won",
+                outcomeAbandoned: "Abandoned Game",
                 setupTitle: "Game Setup",
                 lblOpp: "Select Opponent:",
                 lblColor: "Select Your Color:",
@@ -461,6 +538,8 @@
                 optAIE: "AI Easy",
                 optAIM: "AI Medium",
                 optAIH: "AI Hard",
+                optCBlack: "Black",
+                optCWhite: "White",
                 startBtn: "Start Game",
                 btnPlayAgain: "Play Again",
                 coinFlipping: "Flipping coin...",
@@ -473,6 +552,13 @@
                 modalLocalWin: "The match finished in {time} with {hints} hint(s) used.",
                 modalGreatJob: "Great job!",
                 modalBetterLuck: "Better luck next time!",
+                modalResignedTitle: "Resigned!",
+                modalResignedText: "You have resigned the match.",
+                liveTurnUser: "Your turn",
+                liveTurnBot: "Bot thinking...",
+                btnResignGame: "Resign Game",
+                lblEmbedB: "Black El.",
+                lblEmbedW: "White El.",
                 hintMeta: "Hints:",
                 infoPanelTitle: "Abalone Hub",
                 tabRules: "Rules", tabHistory: "History", tabTips: "Tips", tabTrivia: "Trivia",
@@ -480,6 +566,8 @@
                 htmlHistory: "<h4>📜 Origins</h4><p>Abalone is an award-winning strategy board game designed by Michel Lalet and Laurent Lévi in 1987.</p><h4>🏆 Success</h4><p>It was named one of the games of the decade in the 1990s and has sold millions of copies worldwide.</p>",
                 htmlTips: "<h4>🛡️ Keep Grouped</h4><p>A solid block of marbles is much harder to push than scattered ones. Don't leave marbles stranded.</p><h4>🎯 Center Control</h4><p>Staying near the middle of the board limits the risk of being pushed off the edge.</p>",
                 htmlTrivia: "<h4>🔤 Name Meaning</h4><p>The name combines \"ab\" (a Latin prefix meaning never) and \"alone\". Never alone!</p><h4>🧠 Complexity</h4><p>Abalone has a massive state-space complexity of approximately 10^24, making it highly tactical.</p><h4>🏅 Tournaments</h4><p>Abalone is a classic abstract game regularly featured in the Mind Sports Olympiad since 1997.</p>",
+                confirmResign: "Are you sure you want to resign the game?",
+                confirmNewGame: "A game is already in progress. Are you sure you want to stop it and configure a new game?",
                 footer: "👑 This game was entirely created by <b>Emperor Tudor San</b> and is his exclusive intellectual property."
             },
             ro: {
@@ -507,6 +595,7 @@
                 outcomeWin: "Victorie",
                 outcomeLoss: "Înfrângere",
                 outcomeWon: "Victorie",
+                outcomeAbandoned: "Joc Abandonat",
                 setupTitle: "Configurare Meci",
                 lblOpp: "Selectează Oponentul:",
                 lblColor: "Selectează Culoarea:",
@@ -514,6 +603,8 @@
                 optAIE: "AI Ușor",
                 optAIM: "AI Intermediar",
                 optAIH: "AI Greu",
+                optCBlack: "Negru",
+                optCWhite: "Alb",
                 startBtn: "Începe Jocul",
                 btnPlayAgain: "Joacă din nou",
                 coinFlipping: "Se aruncă moneda...",
@@ -526,6 +617,13 @@
                 modalLocalWin: "Meciul s-a încheiat cu succes în {time} folosind {hints} indicii.",
                 modalGreatJob: "O treabă excelentă!",
                 modalBetterLuck: "Încearcă din nou data viitoare!",
+                modalResignedTitle: "Abandon!",
+                modalResignedText: "Ai abandonat meciul în curs.",
+                liveTurnUser: "Rândul tău",
+                liveTurnBot: "Bot-ul gândește...",
+                btnResignGame: "Abandon Meci",
+                lblEmbedB: "Negre El.",
+                lblEmbedW: "Albe El.",
                 hintMeta: "Indicii:",
                 infoPanelTitle: "Abalone Hub",
                 tabRules: "Reguli", tabHistory: "Istorie", tabTips: "Sfaturi", tabTrivia: "Curiozități",
@@ -533,6 +631,8 @@
                 htmlHistory: "<h4>📜 Origini</h4><p>Abalone este un joc de strategie de masă premiat, conceput de Michel Lalet și Laurent Lévi în 1987.</p><h4>🏆 Success</h4><p>A fost numit unul dintre jocurile deceniului în anii 1990 și s-a vândut în milioane de exemplare la nivel global.</p>",
                 htmlTips: "<h4>🛡️ Protejează Grupul</h4><p>Un bloc compact de bile este mult mai dificil de împins decât cele izolate. Evită fragmentarea.</p><h4>🎯 Controlul Centrului</h4><p>Menținerea pozițiilor în centrul hexagonal limitează riscurile de eliminare spre margini.</p>",
                 htmlTrivia: "<h4>🔤 Semnificație nume</h4><p>Numele combină prefixul latin „ab” (niciodată) și cuvântul englezesc „alone” (singur). Niciodată singur!</p><h4>🧠 Complexitate</h4><p>Abalone are o complexitate a spațiului de stări de aproximativ 10^24, fiind extrem de tactic.</p><h4>🏅 Turnee</h4><p>Este un joc abstract clasic prezent frecvent la Olimpiada Sporturilor Minții încă din 1997.</p>",
+                confirmResign: "Ești sigur că vrei să abandonezi acest meci?",
+                confirmNewGame: "Un meci este deja în desfășurare. Ești sigur că vrei să îl oprești pentru a configura un joc nou?",
                 footer: "👑 Acest joc este creat în totalitate de <b>Împăratul Tudor San</b> și constituie proprietatea sa intelectuală exclusivă."
             }
         };
@@ -558,6 +658,9 @@
             document.getElementById('btnReplayClose').innerText = t('btnReplayClose');
             document.getElementById('replayTitle').innerText = t('replayTitle');
             document.getElementById('imperialFooter').innerHTML = t('footer');
+            document.getElementById('lblResignBtn').innerText = t('btnResignGame');
+            document.getElementById('lblEmbedBlack').innerText = t('lblEmbedB');
+            document.getElementById('lblEmbedWhite').innerText = t('lblEmbedW');
             
             document.getElementById('cardOpp_local').innerText = t('optLocal');
             document.getElementById('cardOpp_ai_easy').innerText = t('optAIE');
@@ -589,7 +692,6 @@
             renderHistory();
         }
 
-        // --- UI Globals ---
         const timerText = document.getElementById('timerText');
         const pauseBtn = document.getElementById('pauseBtn');
         const centerResumeBtn = document.getElementById('centerResumeBtn');
@@ -617,7 +719,6 @@
         let hintsUsed = 0;
         let isGameActive = false; 
 
-        // REPARARE: AI Easy marcat ca stare initiala standard
         let selectedOpponentCardValue = 'ai_easy';
         let selectedColorCardValue = 'random';
 
@@ -626,6 +727,10 @@
         let aiColor = 2;
 
         let currentMatchStates = []; 
+        let hoveredHex = null;
+
+        let liveMoves = [];
+        let viewingLiveStep = -1; 
 
         const HEX_SIZE = 32;
         const BOARD_RADIUS = 4;
@@ -642,7 +747,6 @@
         let scores = { 1: 0, 2: 0 }; 
         let gameOver = false;
 
-        // --- Core Math ---
         function hexToPixel(q, r, hSize=HEX_SIZE, cx=CENTER_X, cy=CENTER_Y) {
             const x = hSize * Math.sqrt(3) * (q + r/2);
             const y = hSize * 3/2 * r;
@@ -664,8 +768,129 @@
             return { q, r };
         }
         function hexKey(q, r) { return `${q},${r}`; }
+        
         function hexDistance(a, b) {
             return Math.max(Math.abs(a.q - b.q), Math.abs(a.r - b.r), Math.abs((-a.q - a.r) - (-b.q - b.r)));
+        }
+
+        function getAbaloneCoord(q, r) {
+            const rowChar = String.fromCharCode(69 - r); 
+            const colNum = q + 5;
+            return `${rowChar.toLowerCase()}${colNum}`;
+        }
+
+        function getMoveNotation(sel, dir) {
+            let dots = '•'.repeat(sel.length);
+            let sortedSel = sortSelection([...sel]);
+            let s = sortedSel[0]; 
+            let startCoord = getAbaloneCoord(s.q, s.r);
+            let destCoord = getAbaloneCoord(s.q + dir.dq, s.r + dir.dr);
+            return `${dots} ${startCoord}${destCoord}`;
+        }
+
+        function renderLiveMoves() {
+            const list = document.getElementById('liveMovesList');
+            list.innerHTML = liveMoves.map((m, i) => `
+                <div class="move-row">
+                    <span class="move-num">${i + 1}.</span>
+                    <span class="move-black">${m.p1}</span>
+                    <span class="move-white">${m.p2}</span>
+                </div>
+            `).join('');
+            list.scrollTop = list.scrollHeight;
+        }
+
+        function viewPreviousMove() {
+            if (viewingLiveStep === -1) viewingLiveStep = currentMatchStates.length - 1;
+            if (viewingLiveStep > 0) {
+                viewingLiveStep--;
+                syncEmbeddedScoreConsoleToState(currentMatchStates[viewingLiveStep]);
+                render();
+            }
+        }
+
+        function viewNextMove() {
+            if (viewingLiveStep !== -1 && viewingLiveStep < currentMatchStates.length - 1) {
+                viewingLiveStep++;
+                syncEmbeddedScoreConsoleToState(currentMatchStates[viewingLiveStep]);
+                if (viewingLiveStep === currentMatchStates.length - 1) {
+                    viewingLiveStep = -1; 
+                }
+                render();
+            }
+        }
+
+        function syncEmbeddedScoreConsoleToState(stateArray) {
+            const cap = calculateCapturedBallsFromState(stateArray);
+            document.getElementById('embedBlackCount').innerText = cap.blackCaptured;
+            document.getElementById('embedWhiteCount').innerText = cap.whiteCaptured;
+
+            const bSlots = document.getElementById('embedPoolBlack').children;
+            for(let i=0; i<bSlots.length; i++) {
+                if (i < cap.blackCaptured) bSlots[i].classList.add('captured-black');
+                else bSlots[i].classList.remove('captured-black');
+            }
+
+            const wSlots = document.getElementById('embedPoolWhite').children;
+            for(let i=0; i<wSlots.length; i++) {
+                if (i < cap.whiteCaptured) wSlots[i].classList.add('captured-white');
+                else wSlots[i].classList.remove('captured-white');
+            }
+            
+            // Sync current step index context to master dynamic indicator badge inside upper row
+            const embedBadge = document.getElementById('embedStatusBadge');
+            if (viewingLiveStep !== -1) {
+                const wasBlackTurn = (viewingLiveStep % 2 === 1);
+                embedBadge.innerText = wasBlackTurn ? (currentLang === 'ro' ? "Negru" : "Black") : (currentLang === 'ro' ? "Alb" : "White");
+                embedBadge.style.background = wasBlackTurn ? "#222" : "#fff";
+                embedBadge.style.color = wasBlackTurn ? "#fff" : "#111";
+            } else {
+                embedBadge.innerText = currentPlayer === 1 ? (currentLang === 'ro' ? "Negru" : "Black") : (currentLang === 'ro' ? "Alb" : "White");
+                embedBadge.style.background = currentPlayer === 1 ? "#222" : "#fff";
+                embedBadge.style.color = currentPlayer === 1 ? "#fff" : "#111";
+            }
+        }
+
+        function resignGame() {
+            if (gameOver || isAnimating) return;
+            
+            let gameWasPaused = isPaused;
+            if (!isPaused) {
+                stopTimer();
+                canvas.classList.add('paused');
+            }
+
+            if (!confirm(t('confirmResign'))) {
+                if (!gameWasPaused) {
+                    startTimer(false); // Reluăm timer-ul
+                    canvas.classList.remove('paused');
+                }
+                return;
+            }
+            
+            let winner = (playerColor === 1) ? 2 : 1; 
+            if (opponentMode === 'local') winner = (currentPlayer === 1) ? 2 : 1; 
+            
+            scores[winner] = 6;
+            updateScoringSheetUI();
+            
+            const winnerName = winner === 1 ? "Negru" : "Alb";
+            updateTurnUI(winnerName + " A CÂȘTIGAT (Abandon)!", true);
+            
+            gameOver = true;
+            isGameActive = false;
+            updateSetupButtonUI();
+            stopTimer();
+            
+            recordGame(winner, false, true); // Transmitem parametrul de joc abandonat
+            
+            const modalTitle = document.getElementById('modalTitle');
+            const modalText = document.getElementById('modalText');
+            modalTitle.innerText = t('modalResignedTitle');
+            modalTitle.style.color = "#c92a2a";
+            modalText.innerText = t('modalResignedText');
+            
+            document.getElementById('congratsModal').style.display = 'flex';
         }
 
         function selectOpponentCard(val) {
@@ -696,6 +921,21 @@
         }
 
         function handleSetupClick() {
+            if (isGameActive && !gameOver) {
+                let gameWasPaused = isPaused;
+                if (!isPaused) {
+                    stopTimer();
+                    canvas.classList.add('paused');
+                }
+
+                if (!confirm(t('confirmNewGame'))) {
+                    if (!gameWasPaused) {
+                        startTimer(false); // Reluăm timer-ul
+                        canvas.classList.remove('paused');
+                    }
+                    return;
+                }
+            }
             showSetupMenu();
         }
 
@@ -706,6 +946,9 @@
             document.getElementById('coinResult').innerHTML = "";
             document.getElementById('startBtn').disabled = false;
             document.getElementById('setupModal').style.display = 'flex';
+            
+            document.getElementById('liveMatchBox').style.display = 'none';
+            
             updateSetupButtonUI();
         }
 
@@ -757,7 +1000,6 @@
             }
         }
 
-        // --- Rendering ---
         function drawHexagon(x, y, isSelected, isEmpty, q, r, targetCtx=ctx, hSize=HEX_SIZE) {
             targetCtx.beginPath();
             for (let i = 0; i < 6; i++) {
@@ -780,10 +1022,18 @@
             targetCtx.stroke();
         }
 
-        function drawMarble(x, y, player, isSelected, scale = 1, targetCtx=ctx, hSize=HEX_SIZE) {
+        function drawMarble(x, y, player, isSelected, scale = 1, targetCtx=ctx, hSize=HEX_SIZE, isHovered = false) {
             targetCtx.save();
             targetCtx.translate(x, y);
             targetCtx.scale(scale, scale);
+            
+            if (isHovered && !isSelected && !aiThinking && !isAnimating && !gameOver && !isPaused) {
+                targetCtx.beginPath();
+                targetCtx.arc(0, 0, hSize * 0.9, 0, 2 * Math.PI);
+                targetCtx.fillStyle = "rgba(0, 255, 204, 0.25)";
+                targetCtx.fill();
+            }
+
             targetCtx.beginPath();
             targetCtx.arc(0, 0, hSize * 0.75, 0, 2 * Math.PI);
             const gradient = targetCtx.createRadialGradient(-4, -4, 2, 0, 0, hSize * 0.75);
@@ -797,16 +1047,34 @@
 
         function render() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            board.forEach((piece, key) => {
+            let targetBoard = board;
+            
+            if (viewingLiveStep !== -1 && currentMatchStates[viewingLiveStep]) {
+                targetBoard = new Map(currentMatchStates[viewingLiveStep]);
+                ctx.fillStyle = document.body.classList.contains('dark-mode') ? "rgba(0,0,0,0.3)" : "rgba(255,255,255,0.4)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            
+            targetBoard.forEach((piece, key) => {
                 const [q, r] = key.split(',').map(Number);
                 const { x, y } = hexToPixel(q, r);
-                const isSelected = selection.some(s => s.q === q && s.r === r);
+                const isSelected = (viewingLiveStep === -1) && selection.some(s => s.q === q && s.r === r);
+                const isHovered = (viewingLiveStep === -1) && hoveredHex && hoveredHex.q === q && hoveredHex.r === r && piece === currentPlayer;
+                
                 drawHexagon(x, y, isSelected, piece === 0, q, r);
-                if (piece !== 0) drawMarble(x, y, piece, isSelected);
+                if (piece !== 0) drawMarble(x, y, piece, isSelected, 1, ctx, HEX_SIZE, isHovered);
             });
+            
+            if (viewingLiveStep !== -1) {
+                ctx.fillStyle = "rgba(0,0,0,0.5)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = "#fff";
+                ctx.font = "bold 20px 'Segoe UI'";
+                ctx.textAlign = "center";
+                ctx.fillText(`Viewing Move ${viewingLiveStep}`, canvas.width/2, 30);
+            }
         }
 
-        // --- Game Engine ---
         function areCollinear(hexes) {
             if (hexes.length <= 2) return true;
             const dq = hexes[1].q - hexes[0].q, dr = hexes[1].r - hexes[0].r;
@@ -822,7 +1090,7 @@
         }
 
         function handleSelection(q, r) {
-            if(aiThinking || isAnimating) return;
+            if(aiThinking || isAnimating || viewingLiveStep !== -1) return;
             const piece = board.get(hexKey(q, r));
             if (piece === currentPlayer) {
                 const existingIndex = selection.findIndex(s => s.q === q && s.r === r);
@@ -857,6 +1125,8 @@
                     eq += dir.dq; er += dir.dr;
                 }
             }
+
+            let moveStr = getMoveNotation(sel, dir);
 
             selection = [];
             isAnimating = true;
@@ -913,6 +1183,15 @@
                     
                     applyBoardChanges(result.changes);
                     currentMatchStates.push(Array.from(board.entries())); 
+                    
+                    if (player === 1) { 
+                        liveMoves.push({ p1: moveStr, p2: '' });
+                    } else {
+                        if (liveMoves.length === 0) liveMoves.push({ p1: '', p2: moveStr });
+                        else if (liveMoves[liveMoves.length - 1].p2 !== '') liveMoves.push({ p1: '', p2: moveStr });
+                        else liveMoves[liveMoves.length - 1].p2 = moveStr;
+                    }
+                    renderLiveMoves();
                     
                     if (result.scored) handleScore(player);
                     if (!gameOver) updateTurn();
@@ -1014,6 +1293,10 @@
                 if(i < whiteBallsRemovedCount) whiteSlots[i].classList.add('captured-white');
                 else whiteSlots[i].classList.remove('captured-white');
             }
+
+            if (viewingLiveStep === -1) {
+                syncEmbeddedScoreConsoleToState(Array.from(board.entries()));
+            }
         }
 
         function handleScore(player) {
@@ -1071,16 +1354,35 @@
             }
         }
 
+        // REFACTOR: Dynamic Colored upper row indicator mapping engine
         function updateTurnUI(overrideText = null, isWin = false) {
             const statusEl = document.getElementById('status');
+            const turnInd = document.getElementById('liveTurnIndicator');
+            const embedBadge = document.getElementById('embedStatusBadge');
+            
             if (overrideText) {
                 statusEl.innerText = overrideText;
                 statusEl.style.background = isWin ? "#ffcc00" : (currentPlayer === 1 ? "#222" : "#fff");
                 statusEl.style.color = isWin ? "#000" : (currentPlayer === 1 ? "#fff" : "#111");
+                turnInd.innerText = "-";
+                embedBadge.innerText = "-";
+                embedBadge.style.background = "var(--input-bg)";
+                embedBadge.style.color = "var(--text-color)";
             } else {
-                statusEl.innerText = currentPlayer === 1 ? t('turnBlack') : t('turnWhite');
+                const turnStr = currentPlayer === 1 ? t('turnBlack') : t('turnWhite');
+                statusEl.innerText = turnStr;
                 statusEl.style.background = currentPlayer === 1 ? "#222" : "#fff";
                 statusEl.style.color = currentPlayer === 1 ? "#fff" : "#111";
+                
+                // Color the pill next to turn row context dynamically
+                embedBadge.innerText = currentPlayer === 1 ? (currentLang === 'ro' ? "Negru" : "Black") : (currentLang === 'ro' ? "Alb" : "White");
+                embedBadge.style.background = currentPlayer === 1 ? "#222" : "#fff";
+                embedBadge.style.color = currentPlayer === 1 ? "#fff" : "#111";
+                
+                let isHuman = (currentPlayer === playerColor && opponentMode !== 'local');
+                if (opponentMode === 'local') isHuman = true;
+                turnInd.innerText = isHuman ? t('liveTurnUser') : t('liveTurnBot');
+                turnInd.style.color = isHuman ? "var(--user-val)" : "var(--subtle-text)";
             }
         }
 
@@ -1100,9 +1402,8 @@
             hintBtnElement.textContent = `${t('btnHint')} (${hintsUsed})`;
         }
 
-        // --- Hint Mechanism ---
         function giveHint() {
-            if (gameOver || isPaused || aiThinking || isAnimating) return;
+            if (gameOver || isPaused || aiThinking || isAnimating || viewingLiveStep !== -1) return;
             if (opponentMode !== 'local' && currentPlayer !== playerColor) return;
 
             let hintMoves = generateAllValidMoves(currentPlayer);
@@ -1136,7 +1437,6 @@
             }
         }
 
-        // --- AI Engine ---
         function generateAllValidMoves(player) {
             let pieces = [];
             board.forEach((val, key) => { if(val === player) pieces.push(key); });
@@ -1171,18 +1471,88 @@
         function evaluateBoardState(player) {
             let score = 0;
             let enemy = player === 1 ? 2 : 1;
-            let center = {q:0, r:0};
+            let center = {q: 0, r: 0};
+
+            let friendlyCenterProx = 0;
+            let enemyCenterProx = 0;
+            let friendlyCohesion = 0;
+            let enemyCohesion = 0;
+
             board.forEach((val, key) => {
-                let [q,r] = key.split(',').map(Number);
-                if(val === player) {
-                    score += (4 - hexDistance({q,r}, center));
-                } else if(val === enemy) {
-                    score -= (4 - hexDistance({q,r}, center));
+                let [q, r] = key.split(',').map(Number);
+                if (val === player) {
+                    friendlyCenterProx += (4 - hexDistance({q, r}, center));
+                    DIRECTIONS.forEach(d => {
+                        if (board.get(hexKey(q + d.q, r + d.r)) === player) friendlyCohesion++;
+                    });
+                } else if (val === enemy) {
+                    enemyCenterProx += (4 - hexDistance({q, r}, center));
+                    DIRECTIONS.forEach(d => {
+                        if (board.get(hexKey(q + d.q, r + d.r)) === enemy) enemyCohesion++;
+                    });
                 }
             });
-            score += scores[player] * 1000;
-            score -= scores[enemy] * 1000;
+
+            const W_SCORE = 1000;
+            const W_CENTER = 15;
+            const W_FORMATION = 15;
+
+            score += (scores[player] - scores[enemy]) * W_SCORE;
+            score += (friendlyCenterProx - enemyCenterProx) * W_CENTER;
+            score += (friendlyCohesion - enemyCohesion) * W_FORMATION;
+
             return score;
+        }
+
+        function minimax(depth, alpha, beta, maximizingPlayer, aiEvalColor) {
+            if (depth === 0 || scores[1] >= 6 || scores[2] >= 6) {
+                return evaluateBoardState(aiEvalColor);
+            }
+
+            let currentTurnPlayer = maximizingPlayer ? aiEvalColor : (aiEvalColor === 1 ? 2 : 1);
+            let moves = generateAllValidMoves(currentTurnPlayer);
+
+            if (moves.length === 0) {
+                return evaluateBoardState(aiEvalColor);
+            }
+
+            if (maximizingPlayer) {
+                let maxEval = -Infinity;
+                for (let m of moves) {
+                    let backup = [];
+                    m.result.changes.forEach(c => { backup.push({k: c.k, v: board.get(c.k)}); board.set(c.k, c.v); });
+                    let prevScore = scores[currentTurnPlayer];
+                    if (m.result.scored) scores[currentTurnPlayer]++;
+
+                    let evalScore = minimax(depth - 1, alpha, beta, false, aiEvalColor);
+
+                    for (let i = backup.length - 1; i >= 0; i--) board.set(backup[i].k, backup[i].v);
+                    scores[currentTurnPlayer] = prevScore;
+
+                    maxEval = Math.max(maxEval, evalScore);
+                    alpha = Math.max(alpha, evalScore);
+                    if (beta <= alpha) break;
+                }
+                return maxEval;
+            } else {
+                let minEval = Infinity;
+                for (let m of moves) {
+                    let backup = [];
+                    m.result.changes.forEach(c => { backup.push({k: c.k, v: board.get(c.k)}); board.set(c.k, c.v); });
+                    let prevScore = scores[currentTurnPlayer];
+                    if (m.result.scored) scores[currentTurnPlayer]++;
+
+                    let evalScore = minimax(depth - 1, alpha, beta, true, aiEvalColor);
+
+                    for (let i = backup.length - 1; i >= 0; i--) board.set(backup[i].k, backup[i].v);
+                    scores[currentTurnPlayer] = prevScore;
+
+                    minEval = Math.min(minEval, evalScore);
+                    beta = Math.min(beta, evalScore);
+                    if (beta <= alpha) break;
+                }
+                return minEval;
+            }
         }
 
         function makeAIMove() {
@@ -1193,7 +1563,7 @@
             let bestMove = null;
             if(opponentMode === 'ai_easy') {
                 bestMove = moves[Math.floor(Math.random() * moves.length)];
-            } else {
+            } else if (opponentMode === 'ai_med') {
                 let maxScore = -Infinity;
                 moves.sort(() => Math.random() - 0.5);
                 
@@ -1206,14 +1576,25 @@
                     let evalScore = evaluateBoardState(aiColor);
                     if(m.result.scored) evalScore += 500;
                     
-                    if(opponentMode === 'ai_hard' && !m.result.scored) {
-                        let enemyMoves = generateAllValidMoves(playerColor);
-                        if(enemyMoves.some(em => em.result.scored)) evalScore -= 800;
-                    }
+                    for (let i = backup.length - 1; i >= 0; i--) board.set(backup[i].k, backup[i].v);
+                    scores[aiColor] = prevScore;
 
-                    for (let i = backup.length - 1; i >= 0; i--) {
-                        board.set(backup[i].k, backup[i].v);
-                    }
+                    if(evalScore > maxScore) { maxScore = evalScore; bestMove = m; }
+                }
+            } else if (opponentMode === 'ai_hard') {
+                let maxScore = -Infinity;
+                moves.sort(() => Math.random() - 0.5); 
+                
+                for(let m of moves) {
+                    let backup = [];
+                    m.result.changes.forEach(c => { backup.push({k: c.k, v: board.get(c.k)}); board.set(c.k, c.v); });
+                    let prevScore = scores[aiColor];
+                    if(m.result.scored) scores[aiColor]++;
+                    
+                    let evalScore = minimax(1, -Infinity, Infinity, false, aiColor);
+                    if (m.result.scored) evalScore += 500;
+
+                    for (let i = backup.length - 1; i >= 0; i--) board.set(backup[i].k, backup[i].v);
                     scores[aiColor] = prevScore;
 
                     if(evalScore > maxScore) {
@@ -1230,12 +1611,36 @@
 
         // --- Interaction ---
         canvas.addEventListener('click', (e) => {
-            if (gameOver || isPaused || aiThinking || isAnimating) return;
+            if (gameOver || isPaused || aiThinking || isAnimating || viewingLiveStep !== -1) return;
             const rect = canvas.getBoundingClientRect();
             const clickedHex = pixelToHex(e.clientX - rect.left, e.clientY - rect.top);
             if (board.has(hexKey(clickedHex.q, clickedHex.r))) {
                 handleSelection(clickedHex.q, clickedHex.r);
                 if (!isAnimating) render();
+            }
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (gameOver || isPaused || aiThinking || isAnimating || viewingLiveStep !== -1) return;
+            const rect = canvas.getBoundingClientRect();
+            const hex = pixelToHex(e.clientX - rect.left, e.clientY - rect.top);
+            const key = hexKey(hex.q, hex.r);
+            
+            if (board.has(key)) {
+                if (!hoveredHex || hoveredHex.q !== hex.q || hoveredHex.r !== hex.r) {
+                    hoveredHex = hex;
+                    render();
+                }
+            } else if (hoveredHex) {
+                hoveredHex = null;
+                render();
+            }
+        });
+
+        canvas.addEventListener('mouseleave', () => {
+            if (hoveredHex) {
+                hoveredHex = null;
+                render();
             }
         });
 
@@ -1326,9 +1731,21 @@
             }
         }
 
-        // --- UI & Lifecycle ---
         function formatTime(s) { return `${Math.floor(s/60).toString().padStart(2,'0')}:${(s%60).toString().padStart(2,'0')}`; }
-        function startTimer() { clearInterval(timerInterval); elapsedSeconds = 0; timerText.innerText = "00:00"; timerInterval = setInterval(() => { elapsedSeconds++; timerText.innerText = formatTime(elapsedSeconds); }, 1000); }
+        
+        // Modificat: Adăugare parametru opțional de reset
+        function startTimer(reset = true) { 
+            clearInterval(timerInterval); 
+            if (reset) {
+                elapsedSeconds = 0; 
+                timerText.innerText = "00:00"; 
+            }
+            timerInterval = setInterval(() => { 
+                elapsedSeconds++; 
+                timerText.innerText = formatTime(elapsedSeconds); 
+            }, 1000); 
+        }
+        
         function stopTimer() { clearInterval(timerInterval); }
         
         function togglePause() {
@@ -1338,7 +1755,7 @@
                 stopTimer(); pauseBtn.innerText = t('btnResume');
                 canvas.classList.add('paused'); centerResumeBtn.style.display = 'block';
             } else {
-                startTimer(); pauseBtn.innerText = t('btnPause');
+                startTimer(false); pauseBtn.innerText = t('btnPause'); // Folosim parametrul pentru a continua de unde a rămas
                 canvas.classList.remove('paused'); centerResumeBtn.style.display = 'none';
                 if(aiThinking) setTimeout(makeAIMove, 500);
             }
@@ -1358,7 +1775,8 @@
         }
         themeToggleBtn.addEventListener('click', () => applyTheme(!document.body.classList.contains('dark-mode')));
 
-        function recordGame(winnerPlayer, isHumanWin) {
+        // Modificat: Adăugare logică nouă de "abandoned"
+        function recordGame(winnerPlayer, isHumanWin, isAbandoned = false) {
             const winnerColor = winnerPlayer === 1 ? t('optCBlack') : t('optCWhite');
             
             let activeLabel = t('optAIE');
@@ -1369,7 +1787,10 @@
             let outcomeText = "";
             let outcomeColor = "";
 
-            if (opponentMode === 'local') {
+            if (isAbandoned) {
+                outcomeText = t('outcomeAbandoned');
+                outcomeColor = "#c92a2a"; // Culoare roșie specifică pentru abandon
+            } else if (opponentMode === 'local') {
                 outcomeText = `${winnerColor} ${t('outcomeWon')}`;
                 outcomeColor = "var(--text-color)";
             } else {
@@ -1417,14 +1838,19 @@
             currentMatchStates = [];
             currentMatchStates.push(Array.from(board.entries())); 
             
+            document.getElementById('liveMatchBox').style.display = 'flex';
+            
             currentPlayer = 2; 
             selection = [];
             scores = {1:0, 2:0};
             hintsUsed = 0;
-            updateHintButtonText();
+            liveMoves = [];
+            viewingLiveStep = -1;
             
+            updateHintButtonText();
             updateScoringSheetUI();
             updateTurnUI();
+            renderLiveMoves();
             
             gameOver = false;
             aiThinking = false;
@@ -1446,7 +1872,6 @@
             }
         }
 
-        // Initialize App UI
         changeLanguage(); 
         showSetupMenu(); 
     </script>
